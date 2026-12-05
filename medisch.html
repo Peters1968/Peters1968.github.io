@@ -1,57 +1,264 @@
-<div style="max-width:600px;margin:auto;padding:15px;font-family:Arial,sans-serif;line-height:1.5;">
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical Emergency Information</title>
 
-    <div style="background:#d32f2f;color:white;padding:15px;text-align:center;border-radius:8px;">
-        <h1 style="margin:0;font-size:1.8em;">🚑 EMERGENCY MEDICAL INFORMATION</h1>
-    </div>
+<style>
+body{
+    font-family:Arial,sans-serif;
+    line-height:1.5;
+    margin:0;
+    padding:15px;
+}
 
-    <div style="margin-top:20px;">
-        <p><strong>Name:</strong><br>Peter Smets</p>
-        <p><strong>Date of Birth:</strong><br>13 November 1968</p>
-    </div>
+.container{
+    max-width:600px;
+    margin:auto;
+}
 
-    <div style="background:#f5f5f5;padding:15px;border-radius:8px;margin-top:15px;">
-        <h2 style="margin-top:0;color:#d32f2f;">ICE (In Case of Emergency)</h2>
-        <p>
-            <strong>Contact:</strong><br>
-            Mariëlle Heuts (Partner)
-        </p>
+.header{
+    background:#d32f2f;
+    color:white;
+    padding:15px;
+    text-align:center;
+    border-radius:8px;
+}
 
-        <p>
-            <strong>Phone:</strong><br>
-            <a href="tel:+31646107826"
-               style="font-size:1.4em;font-weight:bold;color:#d32f2f;text-decoration:none;">
-                +31 6 46107826
-            </a>
-        </p>
-    </div>
+.flags{
+    text-align:center;
+    margin:15px 0;
+}
 
-    <h2>Medication</h2>
-    <ul>
-    <li><strong>Acetylsalicylic Acid 80 mg</strong> – Blood thinner (antiplatelet medication), taken since my stroke (CVA).</li>
-    <li><strong>Atorvastatin 5 mg</strong> – Cholesterol-lowering medication (statin), taken since my stroke (CVA).</li>
-    <li><strong>Amlodipine 5 mg</strong> – Blood pressure medication.</li>
-    <li><strong>Omeprazole 20 mg</strong> – Stomach protection medication (proton pump inhibitor).</li>
-    <li><strong>Citalopram Auro 30 mg</strong> – Antidepressant, since 05-Nov-2025.</li>
-    <li><strong>Perindopril tert-butylamine 4 mg</strong> – Blood pressure medication, since 13-Nov-2026.</li>
-    </ul>
-    <h2>Allergies</h2>
-    <p>Flucloxacillin (reaction unknown). Reported symptoms: nausea and vomiting (patient-reported, unconfirmed)</p>
+.flags button{
+    font-size:30px;
+    border:none;
+    background:none;
+    cursor:pointer;
+    margin:0 5px;
+}
 
-    <h2>Medical Conditions</h2>
-    <ul>
-    <li><strong>1996</strong> - Ischemic stroke (caused by a blood clot)</li>
-    <li><strong>2026</strong> - Secondary polycythemia due to nocturnal hypoxemia (low blood oxygen levels during sleep)</li>
-    </ul>
-    <h2>General Practitioner</h2>
-    <p>
-        Huisartsenpraktijk Montfort, Julianastraat 6 6065 AM MONTFORT<br>
-        Drs. Y.B.J.M. Smeets / Drs. P.H.E. Weijers
-    </p>
+.ice{
+    background:#f5f5f5;
+    padding:15px;
+    border-radius:8px;
+}
 
-    <hr>
+.warning{
+    background:#fff3cd;
+    padding:10px;
+    border-left:5px solid #ff9800;
+    margin-top:15px;
+}
 
-    <p style="font-size:0.9em;color:#666;">
-        Last updated: 20 November 2026
-    </p>
+.phone{
+    font-size:1.4em;
+    font-weight:bold;
+    color:#d32f2f;
+    text-decoration:none;
+}
+
+.red{
+    color:#d32f2f;
+}
+
+.small{
+    font-size:0.9em;
+    color:#666;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<h1 id="title">🚑 MEDISCHE NOODINFORMATIE</h1>
+</div>
+
+<div class="flags">
+<button onclick="setLanguage('nl')">🇳🇱</button>
+<button onclick="setLanguage('de')">🇩🇪</button>
+<button onclick="setLanguage('en')">🇬🇧</button>
+</div>
+
+<p>
+<strong id="nameLabel">Naam:</strong><br>
+Peter Smets
+</p>
+
+<p>
+<strong id="dobLabel">Geboortedatum:</strong><br>
+13 november 1968
+</p>
+
+<div class="ice">
+<h2 id="iceTitle" class="red">ICE (In geval van nood)</h2>
+
+<p>
+<strong id="contactLabel">Contactpersoon:</strong><br>
+Mariëlle Heuts (Partner)
+</p>
+
+<p>
+<strong id="phoneLabel">Telefoon:</strong><br>
+<a href="tel:+31646107826" class="phone">
++31 6 46107826
+</a>
+</p>
+</div>
+
+<div class="warning">
+<strong id="importantLabel">Belangrijk:</strong>
+<span id="importantText">
+Doorgemaakt ischemisch CVA (1996). Gebruikt Acetylsalicylzuur 80 mg (bloedverdunner).
+</span>
+</div>
+
+<h2 id="medicationTitle">Medicatie</h2>
+
+<ul>
+<li id="med1"></li>
+<li id="med2"></li>
+<li id="med3"></li>
+<li id="med4"></li>
+<li id="med5"></li>
+<li id="med6"></li>
+</ul>
+
+<h2 id="allergyTitle">Allergieën</h2>
+<p id="allergyText"></p>
+
+<h2 id="conditionsTitle">Medische aandoeningen</h2>
+
+<ul>
+<li id="condition1"></li>
+<li id="condition2"></li>
+</ul>
+
+<h2 id="gpTitle">Huisarts</h2>
+
+<p>
+Huisartsenpraktijk Montfort<br>
+Julianastraat 6<br>
+6065 AM Montfort<br>
+Drs. Y.B.J.M. Smeets / Drs. P.H.E. Weijers
+</p>
+
+<hr>
+
+<p class="small">
+<span id="updatedLabel">Laatst bijgewerkt:</span>
+20 november 2026
+</p>
 
 </div>
+
+<script>
+
+const translations = {
+
+nl: {
+title:"🚑 MEDISCHE NOODINFORMATIE",
+nameLabel:"Naam:",
+dobLabel:"Geboortedatum:",
+iceTitle:"ICE (In geval van nood)",
+contactLabel:"Contactpersoon:",
+phoneLabel:"Telefoon:",
+importantLabel:"Belangrijk:",
+importantText:"Doorgemaakt ischemisch CVA (1996). Gebruikt Acetylsalicylzuur 80 mg (bloedverdunner).",
+medicationTitle:"Medicatie",
+med1:"Acetylsalicylzuur 80 mg – Bloedverdunner (plaatjesremmer), gebruikt sinds mijn CVA.",
+med2:"Atorvastatine 5 mg – Cholesterolverlagend middel (statine), gebruikt sinds mijn CVA.",
+med3:"Amlodipine 5 mg – Medicijn tegen hoge bloeddruk.",
+med4:"Omeprazol 20 mg – Maagbeschermer (protonpompremmer).",
+med5:"Citalopram Auro 30 mg – Antidepressivum, sinds 05-11-2025.",
+med6:"Perindopril tert-butylamine 4 mg – Medicijn tegen hoge bloeddruk, sinds 13-11-2026.",
+allergyTitle:"Allergieën",
+allergyText:"Flucloxacilline (reactie onbekend). Gemelde klachten: misselijkheid en braken (door patiënt gemeld, niet bevestigd).",
+conditionsTitle:"Medische aandoeningen",
+condition1:"1996 - Ischemisch CVA (beroerte veroorzaakt door een bloedstolsel).",
+condition2:"2026 - Secundaire polycythemie door nachtelijke hypoxemie (laag zuurstofgehalte tijdens de slaap).",
+gpTitle:"Huisarts",
+updatedLabel:"Laatst bijgewerkt:"
+},
+
+de: {
+title:"🚑 MEDIZINISCHE NOTFALLINFORMATIONEN",
+nameLabel:"Name:",
+dobLabel:"Geburtsdatum:",
+iceTitle:"Notfallkontakt",
+contactLabel:"Kontakt:",
+phoneLabel:"Telefon:",
+importantLabel:"Wichtig:",
+importantText:"Früherer ischämischer Schlaganfall (1996). Nimmt Acetylsalicylsäure 80 mg ein.",
+medicationTitle:"Medikamente",
+med1:"Acetylsalicylsäure 80 mg – Blutverdünner (Thrombozytenaggregationshemmer).",
+med2:"Atorvastatin 5 mg – Cholesterinsenkendes Medikament (Statin).",
+med3:"Amlodipin 5 mg – Medikament gegen Bluthochdruck.",
+med4:"Omeprazol 20 mg – Magenschutzmittel.",
+med5:"Citalopram Auro 30 mg – Antidepressivum, seit 05.11.2025.",
+med6:"Perindopril tert-Butylamin 4 mg – Medikament gegen Bluthochdruck, seit 13.11.2026.",
+allergyTitle:"Allergien",
+allergyText:"Flucloxacillin (Reaktion unbekannt). Gemeldete Symptome: Übelkeit und Erbrechen.",
+conditionsTitle:"Erkrankungen",
+condition1:"1996 - Ischämischer Schlaganfall (durch Blutgerinnsel verursacht).",
+condition2:"2026 - Sekundäre Polyzythämie aufgrund nächtlicher Hypoxämie.",
+gpTitle:"Hausarzt",
+updatedLabel:"Zuletzt aktualisiert:"
+},
+
+en: {
+title:"🚑 EMERGENCY MEDICAL INFORMATION",
+nameLabel:"Name:",
+dobLabel:"Date of Birth:",
+iceTitle:"ICE (In Case of Emergency)",
+contactLabel:"Contact:",
+phoneLabel:"Phone:",
+importantLabel:"Important:",
+importantText:"Previous ischemic stroke (1996). Currently taking Acetylsalicylic Acid 80 mg.",
+medicationTitle:"Medication",
+med1:"Acetylsalicylic Acid 80 mg – Blood thinner (antiplatelet medication).",
+med2:"Atorvastatin 5 mg – Cholesterol-lowering medication (statin).",
+med3:"Amlodipine 5 mg – Blood pressure medication.",
+med4:"Omeprazole 20 mg – Stomach protection medication.",
+med5:"Citalopram Auro 30 mg – Antidepressant, since 05-Nov-2025.",
+med6:"Perindopril tert-butylamine 4 mg – Blood pressure medication, since 13-Nov-2026.",
+allergyTitle:"Allergies",
+allergyText:"Flucloxacillin (reaction unknown). Reported symptoms: nausea and vomiting.",
+conditionsTitle:"Medical Conditions",
+condition1:"1996 - Ischemic stroke (caused by a blood clot).",
+condition2:"2026 - Secondary polycythemia due to nocturnal hypoxemia.",
+gpTitle:"General Practitioner",
+updatedLabel:"Last updated:"
+}
+
+};
+
+function setLanguage(lang){
+
+for(const key in translations[lang]){
+    const element = document.getElementById(key);
+
+    if(element){
+        element.innerHTML = translations[lang][key];
+    }
+}
+
+localStorage.setItem("language", lang);
+}
+
+window.onload = function(){
+
+setLanguage(
+    localStorage.getItem("language") || "nl"
+);
+
+};
+
+</script>
+
+</body>
+</html>
